@@ -83,6 +83,10 @@ The paper asks whether **one IMU on the wrist**, the sensor already in every sma
 
 University of Alberta Research Ethics Board, Pro00102526. The data cannot be shared publicly because of ethics restrictions. They are available on request from the University of Alberta Research Ethics Office and Dr. Hossein Rouhani, for researchers who meet the criteria for access to confidential data.
 
+## Earlier versions
+
+- Fathian R, Phan S, Ho C, Rouhani H. A wearable sensor to detect face touch and prevent spread of infection. CSME International Congress, Edmonton, 2022. [doi:10.7939/r3-6mgq-zh93](https://doi.org/10.7939/r3-6mgq-zh93)
+
 ## Citation
 
 ```bibtex
