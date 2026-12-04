@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Ramin Fathian
+
+The text of this repository and figures/fig_reported_results.png are licensed under CC BY
+4.0. Credit: Ramin Fathian, with a link to this repository.
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+figures/fig1_wrist_imu.jpg, fig2_acc_dtw.jpg, fig3_gyr_dtw.jpg and fig4_flowchart.jpg are
+Figures 1-4 of Fathian et al., PLOS ONE 2023;18(2):e0281778
+(doi:10.1371/journal.pone.0281778), (c) 2023 Fathian et al., published under CC BY 4.0.
+
+The bundled Bulma and Font Awesome files in static/ keep their own licenses (MIT; Font
+Awesome Free License).

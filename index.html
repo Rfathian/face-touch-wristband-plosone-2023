@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face-Touch Monitoring with a Wrist IMU | Fathian et al., PLOS ONE 2023</title>
+  <meta name="description" content="Project page for Fathian et al., PLOS ONE 2023: detecting face touches with one wrist-worn IMU (as in a smartwatch) using dynamic time warping and k-nearest neighbours, validated in the lab and in daily life.">
+  <meta name="keywords" content="face touch, wearable sensor, IMU, smartwatch, dynamic time warping, DTW, k-nearest neighbours, gesture recognition, infection prevention, COVID-19, Ramin Fathian">
+  <meta name="author" content="Ramin Fathian">
+  <link rel="canonical" href="https://rfathian.github.io/face-touch-wristband-plosone-2023/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Face-touch monitoring with a wrist IMU (PLOS ONE 2023)">
+  <meta property="og:description" content="One wrist IMU, dynamic time warping and k-nearest neighbours detect face touches in the lab and in daily life.">
+  <meta property="og:url" content="https://rfathian.github.io/face-touch-wristband-plosone-2023/">
+  <meta property="og:image" content="https://rfathian.github.io/face-touch-wristband-plosone-2023/figures/fig1_wrist_imu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Face touch monitoring using an instrumented wristband using dynamic time warping and k-nearest neighbours">
+  <meta name="citation_author" content="Fathian, Ramin">
+  <meta name="citation_author" content="Phan, Steven">
+  <meta name="citation_author" content="Ho, Chester">
+  <meta name="citation_author" content="Rouhani, Hossein">
+  <meta name="citation_journal_title" content="PLOS ONE">
+  <meta name="citation_volume" content="18">
+  <meta name="citation_issue" content="2">
+  <meta name="citation_firstpage" content="e0281778">
+  <meta name="citation_publication_date" content="2023">
+  <meta name="citation_doi" content="10.1371/journal.pone.0281778">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Face touch monitoring using an instrumented wristband using dynamic time warping and k-nearest neighbours",
+    "author": [
+      {"@type": "Person", "name": "Ramin Fathian", "url": "https://rfathian.github.io/"},
+      {"@type": "Person", "name": "Steven Phan"},
+      {"@type": "Person", "name": "Chester Ho"},
+      {"@type": "Person", "name": "Hossein Rouhani"}
+    ],
+    "isPartOf": {"@type": "Periodical", "name": "PLOS ONE"},
+    "datePublished": "2023-02-17",
+    "sameAs": ["https://doi.org/10.1371/journal.pone.0281778", "https://pubmed.ncbi.nlm.nih.gov/36800355/"],
+    "about": ["face touch detection", "wearable sensors", "dynamic time warping"]
+  }
+  </script>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <style>
+    .results-table td, .results-table th { text-align: center; }
+    figure.image img { border-radius: 6px; }
+    .caption { font-size: 13px; color: #666; margin-top: .4rem; }
+    .narrow { max-width: 520px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">Face touch monitoring using an instrumented wristband using dynamic time warping and k-nearest neighbours</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://rfathian.github.io/">Ramin Fathian</a>,</span>
+        <span class="author-block">Steven Phan,</span>
+        <span class="author-block">Chester Ho,</span>
+        <span class="author-block"><a href="https://www.ncbl.ualberta.ca/hossein-rouhani" target="_blank">Hossein Rouhani</a></span>
+      </div>
+      <div class="is-size-5 publication-authors">University of Alberta &middot; <i>PLOS ONE</i> 2023</div>
+      <div class="publication-links">
+        <span class="link-block"><a href="https://doi.org/10.1371/journal.pone.0281778" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (open access)</span></a></span>
+        <span class="link-block"><a href="https://pubmed.ncbi.nlm.nih.gov/36800355/" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-book-medical"></i></span><span>PubMed</span></a></span>
+        <span class="link-block"><a href="https://github.com/Rfathian/face-touch-wristband-plosone-2023" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github"></i></span><span>GitHub</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <figure class="image narrow"><img src="figures/fig1_wrist_imu.jpg" alt="IMU worn on the wrist and its coordinate system"></figure>
+    <p class="caption has-text-centered">The wrist-worn IMU and its axes. Figure 1 of the paper (CC BY 4.0).</p>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">The question</h2>
+    <p>Touching the mouth, nose and eyes is a main route for respiratory infections such as COVID-19, and people do it about 23 times an hour without noticing. A habit you don't notice is hard to change, so the first step is to <i>measure</i> it.</p>
+    <p>The paper asks whether <b>one IMU on the wrist</b>, the sensor already in every smartwatch, can detect face touches and tell them apart from look-alike movements such as eating, drinking and scratching the head. Eleven volunteers did six gestures in the lab and then wore the sensor through 20 minutes of their own daily routine.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="columns">
+      <div class="column">
+        <ol>
+          <li><b>Clean and align:</b> 30 Hz zero-lag low-pass, then rotate into a vertically aligned frame from 10 s of quiet standing, so band placement doesn't matter.</li>
+          <li><b>Compare with a template using dynamic time warping (DTW):</b> one clean face touch is the template. A 3 s window slides in 0.2 s steps, and each axis gets a DTW distance that tolerates faster, slower or shifted gestures.</li>
+          <li><b>Make an 8-number fingerprint per instant:</b> three acceleration scores, three angular-velocity scores, and their two means.</li>
+          <li><b>Classify with k-nearest neighbours</b> (k = 3 to 21) into face touch, confounding gesture or other.</li>
+          <li><b>Validate</b> with a 70/30 split and with leave-one-participant-out cross-validation.</li>
+        </ol>
+      </div>
+      <div class="column is-4">
+        <figure class="image"><img src="figures/fig4_flowchart.jpg" alt="Flowchart of data collection, pre-processing, labelling, DTW, k-NN classification and validation"></figure>
+        <p class="caption has-text-centered">Pipeline. Figure 4 of the paper (CC BY 4.0).</p>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-4"><figure class="image"><img src="figures/fig2_acc_dtw.jpg" alt="Acceleration during one face touch and the DTW scores dipping during the touch"></figure></div>
+      <div class="column is-4"><figure class="image"><img src="figures/fig3_gyr_dtw.jpg" alt="Angular velocity during one face touch and the DTW scores"></figure></div>
+    </div>
+    <p class="caption has-text-centered">One face touch, from raw signal to DTW scores: acceleration (left) and angular velocity (right). The scores dip while the hand is at the face. Figures 2 and 3 of the paper (CC BY 4.0).</p>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <figure class="image"><img src="figures/fig_reported_results.png" alt="Sensitivity, precision and accuracy against k for controlled and natural trials under leave-one-participant-out validation"></figure>
+    <p class="caption has-text-centered">Aggregate values as reported in the paper (Table 2). Not recomputed here.</p>
+    <table class="table is-fullwidth results-table">
+      <thead><tr><th>Validation</th><th>Setting</th><th>Sensitivity</th><th>Precision</th><th>Accuracy</th></tr></thead>
+      <tbody>
+        <tr><td>70/30 split, k = 3</td><td>Controlled</td><td>91 %</td><td>97 %</td><td>85 %</td></tr>
+        <tr><td>70/30 split, k = 3</td><td>Natural (daily life)</td><td>79 %</td><td>92 %</td><td>79 %</td></tr>
+        <tr><td>Leave-one-participant-out, mean over k</td><td>Controlled</td><td>82 %</td><td>91 %</td><td>85 %</td></tr>
+        <tr><td>Leave-one-participant-out, mean over k</td><td>Natural (daily life)</td><td>86 %</td><td>95 %</td><td>86 %</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>Few false alarms:</b> in the controlled trials the false-positive rate was 0–1 %.</li>
+      <li><b>Works on new people:</b> accuracy was 80–88 % in the lab and 77–95 % in daily life on participants left out of training.</li>
+      <li><b>Small k is best:</b> the paper recommends k = 3 or 5.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Why it matters</h2>
+    <p>A wrist IMU is already in every smartwatch, so face-touch monitoring needs no extra hardware. One recorded gesture plus DTW and a nearest-neighbour vote gives an interpretable detector that is easy to personalise, and it was tested during real daily routines, not only in the lab.</p>
+    <p><b>Limitations stated in the paper:</b> dominant hand only; the effect of feedback on behaviour was not tested; small sample; DTW is computationally heavy for real time; unbalanced training data; self-reported timing in daily life.</p>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{Fathian2023FaceTouch,
+  author  = {Fathian, Ramin and Phan, Steven and Ho, Chester and Rouhani, Hossein},
+  title   = {Face touch monitoring using an instrumented wristband using dynamic time warping and k-nearest neighbours},
+  journal = {PLOS ONE}, year = {2023}, volume = {18}, number = {2}, pages = {e0281778},
+  doi     = {10.1371/journal.pone.0281778}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered content">
+    <p><b>More projects by Ramin Fathian:</b> <a href="https://rfathian.github.io/">All project pages</a> &middot; <a href="https://www.raminfathian.com" target="_blank">raminfathian.com</a> &middot; <a href="https://github.com/Rfathian" target="_blank">GitHub</a></p>
+    <p style="font-size:13px">Page text and the results chart: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Figures 1–4 from the article, © 2023 Fathian et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

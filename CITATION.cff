@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this work."
+title: "Face touch monitoring using an instrumented wristband using dynamic time warping and k-nearest neighbours (project page)"
+type: dataset
+authors:
+  - family-names: Fathian
+    given-names: Ramin
+    affiliation: University of Alberta
+date-released: 2026-12-03
+license: CC-BY-4.0
+url: https://rfathian.github.io/face-touch-wristband-plosone-2023/
+repository-code: https://github.com/Rfathian/face-touch-wristband-plosone-2023
+preferred-citation:
+  type: article
+  title: "Face touch monitoring using an instrumented wristband using dynamic time warping and k-nearest neighbours"
+  authors:
+    - family-names: Fathian
+      given-names: Ramin
+    - family-names: Phan
+      given-names: Steven
+    - family-names: Ho
+      given-names: Chester
+    - family-names: Rouhani
+      given-names: Hossein
+  journal: PLOS ONE
+  volume: 18
+  issue: 2
+  start: e0281778
+  year: 2023
+  doi: 10.1371/journal.pone.0281778
